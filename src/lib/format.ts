@@ -1,6 +1,10 @@
-const inrFormat = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 2, minimumFractionDigits: 0 });
+const inrWhole = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
+const inrPaise = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-export const inr = (n: number | null | undefined) => inrFormat.format(Number(n ?? 0));
+export const inr = (n: number | null | undefined) => {
+  const v = Math.round(Number(n ?? 0) * 100) / 100;
+  return Number.isInteger(v) ? inrWhole.format(v) : inrPaise.format(v);
+};
 
 export const tableLabel = (n: number) => `Table ${String(n).padStart(2, "0")}`;
 

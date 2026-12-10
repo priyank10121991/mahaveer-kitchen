@@ -98,7 +98,7 @@ function BillPage() {
   return (
     <div className="min-h-screen bg-background px-4 py-8">
       <main className="mx-auto max-w-xl space-y-4">
-        <section className="print-sheet rounded-3xl border border-border bg-card p-6 sm:p-8">
+        <section className="print-area rounded-3xl border border-border bg-card p-6 sm:p-8">
           <div className="flex flex-col items-center text-center">
             <LogoMark className="size-12" />
             <h1 className="mt-3 text-xl font-semibold tracking-tight">{b.restaurant.name}</h1>

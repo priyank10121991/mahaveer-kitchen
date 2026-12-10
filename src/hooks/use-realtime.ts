@@ -3,10 +3,10 @@ import { useQueryClient, type QueryKey } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
 /** Staff screens: refetch the given queries when any of the tables change (one debounced refetch per burst). */
-export function useLiveTables(tables: string[], keys: QueryKey[], onInsert?: (table: string, row: Record<string, unknown>) => void) {
+export function useLiveTables(tables: string[], keys: QueryKey[], onEvent?: (table: string, type: "INSERT" | "UPDATE" | "DELETE", row: Record<string, unknown>) => void) {
   const queryClient = useQueryClient();
-  const onInsertRef = useRef(onInsert);
-  onInsertRef.current = onInsert;
+  const onEventRef = useRef(onEvent);
+  onEventRef.current = onEvent;
   const tablesKey = tables.join(",");
   const keysKey = JSON.stringify(keys);
 
@@ -19,9 +19,10 @@ export function useLiveTables(tables: string[], keys: QueryKey[], onInsert?: (ta
       }, 250);
     };
     let channel = supabase.channel(`live-${tablesKey}-${Math.random().toString(36).slice(2)}`);
+    if (!tablesKey) return;
     for (const table of tablesKey.split(",")) {
       channel = channel.on("postgres_changes", { event: "*", schema: "public", table }, (payload) => {
-        if (payload.eventType === "INSERT") onInsertRef.current?.(table, payload.new as Record<string, unknown>);
+        if (payload.eventType !== "DELETE") onEventRef.current?.(table, payload.eventType, payload.new as Record<string, unknown>);
         refetch();
       });
     }

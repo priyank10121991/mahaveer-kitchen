@@ -71,7 +71,7 @@ export function Stepper({ value, onChange, size = "md", min = 0 }: { value: numb
   );
 }
 
-export function Empty({ title, hint, icon }: { title: string; hint?: string; icon?: ReactNode }) {
+export function Empty({ title, hint, icon }: { title: string; hint?: string | undefined; icon?: ReactNode }) {
   return (
     <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border px-6 py-12 text-center">
       {icon && <div className="mb-3 text-muted-foreground">{icon}</div>}
@@ -121,5 +121,31 @@ export function Panel({ title, action, children, className }: { title?: string; 
       )}
       <div className="p-5">{children}</div>
     </section>
+  );
+}
+
+export function SelectBox({ className, ...props }: React.ComponentProps<"select">) {
+  return <select {...props} className={cn("h-10 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-50", className)} />;
+}
+
+export function Field({ label, children, hint, className }: { label: string; children: ReactNode; hint?: string; className?: string }) {
+  return (
+    <label className={cn("block space-y-1.5 text-sm", className)}>
+      <span className="font-medium text-foreground">{label}</span>
+      {children}
+      {hint && <span className="block text-xs text-muted-foreground">{hint}</span>}
+    </label>
+  );
+}
+
+export function Segmented<T extends string>({ value, onChange, options }: { value: T; onChange: (v: T) => void; options: { id: T; label: string; count?: number }[] }) {
+  return (
+    <div className="no-scrollbar flex gap-1 overflow-x-auto rounded-full border border-border bg-card p-1">
+      {options.map((o) => (
+        <button key={o.id} type="button" aria-pressed={value === o.id} onClick={() => onChange(o.id)} className={cn("shrink-0 rounded-full px-4 py-1.5 text-sm transition-colors", value === o.id ? "bg-primary font-medium text-primary-foreground" : "text-muted-foreground hover:text-foreground")}>
+          {o.label}{o.count !== undefined && o.count > 0 ? ` (${o.count})` : ""}
+        </button>
+      ))}
+    </div>
   );
 }

@@ -38,6 +38,8 @@
   --color-veg: var(--veg);
   --color-warning: var(--warning);
   --color-info: var(--info);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -80,6 +82,8 @@
   --veg: oklch(0.68 0.127 155.1); /* #4CAF75 */
   --warning: oklch(0.789 0.128 84.6);
   --info: oklch(0.713 0.097 247.1);
+  --paper: oklch(1 0 0); /* printed QR stands */
+  --ink: oklch(0.2 0.004 164.6);
   --border: oklch(0.331 0.016 148.8); /* #303831 */
   --input: oklch(0.331 0.016 148.8);
   --ring: oklch(0.75 0.108 75.2);
@@ -138,7 +142,8 @@
 }
 
 @media print {
+  body * { visibility: hidden; }
+  .print-area, .print-area * { visibility: visible; }
+  .print-area { position: absolute; inset: 0 auto auto 0; width: 100%; border: 0; }
   .no-print { display: none !important; }
-  body { background: white; color: black; }
-  .print-sheet { color: black; background: white; }
 }
