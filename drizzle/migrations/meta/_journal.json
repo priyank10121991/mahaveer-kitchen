@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796916683708,
+      "tag": "0000_mahaveer_kitchen_core",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796916795242,
+      "tag": "0001_menu_images_read_policy",
+      "breakpoints": true
+    }
+  ]
+}

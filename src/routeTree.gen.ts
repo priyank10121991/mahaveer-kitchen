@@ -10,33 +10,103 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BillBillTokenRouteImport } from './routes/bill.$billToken'
+import { Route as MenuIndexRouteImport } from './routes/menu.index'
+import { Route as MenuTableTokenRouteImport } from './routes/menu.$tableToken'
+import { Route as OrderOrderTokenRouteImport } from './routes/order.$orderToken'
+import { Route as ApiPublicRazorpayWebhookRouteImport } from './routes/api/public/razorpay-webhook'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BillBillTokenRoute = BillBillTokenRouteImport.update({
+  id: '/bill/$billToken',
+  path: '/bill/$billToken',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MenuIndexRoute = MenuIndexRouteImport.update({
+  id: '/menu/',
+  path: '/menu/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MenuTableTokenRoute = MenuTableTokenRouteImport.update({
+  id: '/menu/$tableToken',
+  path: '/menu/$tableToken',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrderOrderTokenRoute = OrderOrderTokenRouteImport.update({
+  id: '/order/$orderToken',
+  path: '/order/$orderToken',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicRazorpayWebhookRoute =
+  ApiPublicRazorpayWebhookRouteImport.update({
+    id: '/api/public/razorpay-webhook',
+    path: '/api/public/razorpay-webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/bill/$billToken': typeof BillBillTokenRoute
+  '/menu/$tableToken': typeof MenuTableTokenRoute
+  '/order/$orderToken': typeof OrderOrderTokenRoute
+  '/menu/': typeof MenuIndexRoute
+  '/api/public/razorpay-webhook': typeof ApiPublicRazorpayWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/bill/$billToken': typeof BillBillTokenRoute
+  '/menu/$tableToken': typeof MenuTableTokenRoute
+  '/order/$orderToken': typeof OrderOrderTokenRoute
+  '/menu': typeof MenuIndexRoute
+  '/api/public/razorpay-webhook': typeof ApiPublicRazorpayWebhookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/bill/$billToken': typeof BillBillTokenRoute
+  '/menu/$tableToken': typeof MenuTableTokenRoute
+  '/order/$orderToken': typeof OrderOrderTokenRoute
+  '/menu/': typeof MenuIndexRoute
+  '/api/public/razorpay-webhook': typeof ApiPublicRazorpayWebhookRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/bill/$billToken'
+    | '/menu/$tableToken'
+    | '/order/$orderToken'
+    | '/menu/'
+    | '/api/public/razorpay-webhook'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/bill/$billToken'
+    | '/menu/$tableToken'
+    | '/order/$orderToken'
+    | '/menu'
+    | '/api/public/razorpay-webhook'
+  id:
+    | '__root__'
+    | '/'
+    | '/bill/$billToken'
+    | '/menu/$tableToken'
+    | '/order/$orderToken'
+    | '/menu/'
+    | '/api/public/razorpay-webhook'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BillBillTokenRoute: typeof BillBillTokenRoute
+  MenuTableTokenRoute: typeof MenuTableTokenRoute
+  OrderOrderTokenRoute: typeof OrderOrderTokenRoute
+  MenuIndexRoute: typeof MenuIndexRoute
+  ApiPublicRazorpayWebhookRoute: typeof ApiPublicRazorpayWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +118,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/bill/$billToken': {
+      id: '/bill/$billToken'
+      path: '/bill/$billToken'
+      fullPath: '/bill/$billToken'
+      preLoaderRoute: typeof BillBillTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/menu/': {
+      id: '/menu/'
+      path: '/menu'
+      fullPath: '/menu/'
+      preLoaderRoute: typeof MenuIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/menu/$tableToken': {
+      id: '/menu/$tableToken'
+      path: '/menu/$tableToken'
+      fullPath: '/menu/$tableToken'
+      preLoaderRoute: typeof MenuTableTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/order/$orderToken': {
+      id: '/order/$orderToken'
+      path: '/order/$orderToken'
+      fullPath: '/order/$orderToken'
+      preLoaderRoute: typeof OrderOrderTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/razorpay-webhook': {
+      id: '/api/public/razorpay-webhook'
+      path: '/api/public/razorpay-webhook'
+      fullPath: '/api/public/razorpay-webhook'
+      preLoaderRoute: typeof ApiPublicRazorpayWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BillBillTokenRoute: BillBillTokenRoute,
+  MenuTableTokenRoute: MenuTableTokenRoute,
+  OrderOrderTokenRoute: OrderOrderTokenRoute,
+  MenuIndexRoute: MenuIndexRoute,
+  ApiPublicRazorpayWebhookRoute: ApiPublicRazorpayWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
