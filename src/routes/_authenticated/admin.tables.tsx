@@ -16,7 +16,17 @@ import { errorMessage, formatDateTime, inr, tableLabel } from "@/lib/format";
 import { ORDER_STATUS_LABEL, TABLE_STATUS_LABEL, type OrderStatus } from "@/lib/order-status";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/_authenticated/admin/tables")({ component: TablesPage });
+export const Route = createFileRoute("/_authenticated/admin/tables")({
+  head: () => ({ meta: [
+    { title: "Tables & QR Codes | Mahaveer Kitchen" },
+    { name: "description", content: "Manage Mahaveer Kitchen tables and secure ordering QR codes." },
+    { property: "og:title", content: "Tables & QR Codes | Mahaveer Kitchen" },
+    { property: "og:description", content: "Manage Mahaveer Kitchen tables and secure ordering QR codes." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }),
+  component: TablesPage });
 
 type TableRow = Tables<"tables">;
 const qrTokensQuery = {

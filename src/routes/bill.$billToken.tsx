@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -30,8 +30,7 @@ export const Route = createFileRoute("/bill/$billToken")({
   component: BillPage,
 });
 
-type RazorpayResult = { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string };
-type RazorpayCtor = new (options: Record<string, unknown>) => { open: () => void; on: (event: string, cb: () => void) => void };
+type RazorpayCtor = new (options: Record<string, unknown>) => { open: () => void; on: (event: string, cb: (result: { error?: { description?: string } }) => void) => void };
 
 function loadRazorpay() {
   return new Promise<RazorpayCtor>((resolve, reject) => {
@@ -52,6 +51,14 @@ function BillPage() {
   const start = useServerFn(startOnlinePayment);
   const confirm = useServerFn(confirmOnlinePayment);
   const [setupRequired, setSetupRequired] = useState(false);
+  // Recover UPI payments even when the customer never returned to Checkout.
+  useEffect(() => {
+    if (bill.data?.payment_status !== "pending" || bill.data.payment_method !== "online") return;
+    const recover = () => { void confirm({ data: { billToken } }).then((result) => { if (result.ok) void bill.refetch(); }).catch(() => undefined); };
+    recover();
+    window.addEventListener("focus", recover);
+    return () => window.removeEventListener("focus", recover);
+  }, [bill.data?.payment_status, bill.data?.payment_method, billToken, confirm]);
 
   const cash = useMutation({
     mutationFn: (method: string) => chooseBillPayment(billToken, method),
@@ -74,13 +81,16 @@ function BillPage() {
           name: "Mahaveer Kitchen",
           description: `Bill #${bill.data?.bill_number ?? ""}`,
           theme: { color: "#D6A45B" },
-          handler: (r: RazorpayResult) => {
-            confirm({ data: { billToken, orderId: r.razorpay_order_id, paymentId: r.razorpay_payment_id, signature: r.razorpay_signature } })
-              .then(() => resolve())
+          handler: () => {
+            confirm({ data: { billToken } })
+              .then((result) => result.ok ? resolve() : reject(new Error("Payment is still pending. Please wait for confirmation.")))
               .catch(reject);
           },
-          modal: { ondismiss: () => reject(new Error("Payment was not completed.")) },
+          modal: { ondismiss: () => {
+            confirm({ data: { billToken } }).then((result) => result.ok ? resolve() : reject(new Error("Payment was not completed."))).catch(reject);
+          } },
         });
+        rz.on("payment.failed", (result) => reject(new Error(result.error?.description ?? "Payment failed. Please try again.")));
         rz.open();
       });
     },
@@ -194,10 +204,10 @@ function BillPage() {
 
 function PayOption({ icon: Icon, label, hint, active, disabled, onClick }: { icon: typeof CreditCard; label: string; hint: string; active: boolean; disabled: boolean; onClick: () => void }) {
   return (
-    <button type="button" disabled={disabled} onClick={onClick} aria-pressed={active} className={cn("flex min-h-16 items-center gap-3 rounded-2xl border px-4 py-3 text-left transition-colors disabled:opacity-60", active ? "border-primary bg-primary/10" : "border-border hover:bg-secondary")}>
+    <Button type="button" variant="outline" disabled={disabled} onClick={onClick} aria-pressed={active} className={cn("h-auto min-h-16 justify-start gap-3 whitespace-normal rounded-2xl border px-4 py-3 text-left transition-colors disabled:opacity-60", active ? "border-primary bg-primary/10" : "border-border hover:bg-secondary")}>
       <Icon className={cn("size-5", active ? "text-primary" : "text-muted-foreground")} />
       <span><span className="block text-sm font-medium">{label}</span><span className="block text-xs text-muted-foreground">{hint}</span></span>
-    </button>
+    </Button>
   );
 }
 

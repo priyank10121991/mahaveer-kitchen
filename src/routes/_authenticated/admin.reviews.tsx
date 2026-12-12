@@ -5,7 +5,17 @@ import { supabase } from "@/integrations/supabase/client";
 import { Empty, PageHeader, SampleTag, Stat } from "@/components/app/bits";
 import { formatDateTime, tableLabel } from "@/lib/format";
 
-export const Route = createFileRoute("/_authenticated/admin/reviews")({ component: ReviewsPage });
+export const Route = createFileRoute("/_authenticated/admin/reviews")({
+  head: () => ({ meta: [
+    { title: "Reviews & Feedback | Mahaveer Kitchen" },
+    { name: "description", content: "Read guest feedback for Mahaveer Kitchen." },
+    { property: "og:title", content: "Reviews & Feedback | Mahaveer Kitchen" },
+    { property: "og:description", content: "Read guest feedback for Mahaveer Kitchen." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }),
+  component: ReviewsPage });
 
 const avg = (list: (number | null)[]) => {
   const v = list.filter((n): n is number => n != null);

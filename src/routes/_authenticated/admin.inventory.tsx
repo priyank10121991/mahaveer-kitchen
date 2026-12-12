@@ -13,7 +13,17 @@ import { inventoryQuery, stockState, useAction } from "@/lib/staff-data";
 import { useLiveTables } from "@/hooks/use-realtime";
 import { formatDateTime, inr } from "@/lib/format";
 
-export const Route = createFileRoute("/_authenticated/admin/inventory")({ component: InventoryPage });
+export const Route = createFileRoute("/_authenticated/admin/inventory")({
+  head: () => ({ meta: [
+    { title: "Inventory & Stock | Mahaveer Kitchen" },
+    { name: "description", content: "Manage ingredient stock and purchases at Mahaveer Kitchen." },
+    { property: "og:title", content: "Inventory & Stock | Mahaveer Kitchen" },
+    { property: "og:description", content: "Manage ingredient stock and purchases at Mahaveer Kitchen." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }),
+  component: InventoryPage });
 
 type Inv = Tables<"inventory_items">;
 const KEYS = [["inventory"], ["inventory-history"], ["admin-menu"], ["public-menu"]];

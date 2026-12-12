@@ -12,7 +12,15 @@ import { inr, tableLabel } from "@/lib/format";
 import { WAITER_REQUEST_LABEL } from "@/lib/order-status";
 
 export const Route = createFileRoute("/_authenticated/admin")({
-  head: () => ({ meta: [{ title: "Dashboard | Mahaveer Kitchen" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [
+    { title: "Dashboard | Mahaveer Kitchen" },
+    { name: "description", content: "Manage Mahaveer Kitchen restaurant operations." },
+    { property: "og:title", content: "Dashboard | Mahaveer Kitchen" },
+    { property: "og:description", content: "Manage Mahaveer Kitchen restaurant operations." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }),
   component: AdminLayout,
 });
 

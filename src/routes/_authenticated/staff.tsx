@@ -15,7 +15,15 @@ import { inr, tableLabel, timeAgo } from "@/lib/format";
 import { PAYMENT_METHOD_LABEL, PAYMENT_STATUS_LABEL, TABLE_STATUS_LABEL, WAITER_REQUEST_LABEL, WAITER_STATUS_LABEL } from "@/lib/order-status";
 
 export const Route = createFileRoute("/_authenticated/staff")({
-  head: () => ({ meta: [{ title: "Waiter view | Mahaveer Kitchen" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [
+    { title: "Waiter View | Mahaveer Kitchen" },
+    { name: "description", content: "Manage table assistance and service at Mahaveer Kitchen." },
+    { property: "og:title", content: "Waiter View | Mahaveer Kitchen" },
+    { property: "og:description", content: "Manage table assistance and service at Mahaveer Kitchen." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }),
   component: StaffPage,
 });
 

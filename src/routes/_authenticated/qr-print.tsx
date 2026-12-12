@@ -13,7 +13,15 @@ export const Route = createFileRoute("/_authenticated/qr-print")({
     const n = Number(s["table"]);
     return Number.isInteger(n) && n > 0 ? { table: n } : {};
   },
-  head: () => ({ meta: [{ title: "QR table stands | Mahaveer Kitchen" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [
+    { title: "QR Table Stands | Mahaveer Kitchen" },
+    { name: "description", content: "Print secure table ordering QR stands for Mahaveer Kitchen." },
+    { property: "og:title", content: "QR Table Stands | Mahaveer Kitchen" },
+    { property: "og:description", content: "Print secure table ordering QR stands for Mahaveer Kitchen." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }),
   component: QrPrint,
 });
 

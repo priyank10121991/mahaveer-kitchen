@@ -1,7 +1,7 @@
 # Roadmap
 
 ## Waiting on the owner
-- Online payments: add Razorpay Key ID, Key Secret and Webhook Secret (secrets `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`), then test a real payment.
+- Online payments: complete a Razorpay test payment, configure the webhook, then finish live-account verification before accepting real money.
 - Replace sample restaurant details (address, phone, GSTIN, Wi-Fi, Google review link) in Settings.
 - Upload real dish photos (dishes currently share one photo per category).
 

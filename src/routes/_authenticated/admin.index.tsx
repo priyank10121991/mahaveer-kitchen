@@ -10,7 +10,17 @@ import { useLiveTables } from "@/hooks/use-realtime";
 import { inr, tableLabel, timeAgo } from "@/lib/format";
 import { WAITER_REQUEST_LABEL, WAITER_STATUS_LABEL } from "@/lib/order-status";
 
-export const Route = createFileRoute("/_authenticated/admin/")({ component: Overview });
+export const Route = createFileRoute("/_authenticated/admin/")({
+  head: () => ({ meta: [
+    { title: "Overview | Mahaveer Kitchen" },
+    { name: "description", content: "View today\u2019s Mahaveer Kitchen orders, sales and table activity." },
+    { property: "og:title", content: "Overview | Mahaveer Kitchen" },
+    { property: "og:description", content: "View today\u2019s Mahaveer Kitchen orders, sales and table activity." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }),
+  component: Overview });
 
 function Overview() {
   const orders = useQuery(liveOrdersQuery);

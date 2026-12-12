@@ -33,7 +33,8 @@ use the editor.
 
 - Customers are anonymous: every customer read/write goes through a token-checked `SECURITY DEFINER` database function (`get_table_context`, `place_order`, `get_order`, `get_bill`, ...) wrapped in `src/lib/customer-api.ts`. Why: tables other than the menu have no anon policies, so a guessed URL parameter exposes nothing.
 - Order status changes go only through `staff_set_order_status` / `_apply_order_status`. Why: one place enforces transitions, audit history, table status and one-time stock deduction.
-- A bill becomes paid only via `_mark_bill_paid` (cash: `staff_confirm_cash_payment`; online: `src/lib/payments.server.ts` after signature check). Why: never trust the browser for payment state.
+- A bill becomes paid only via `_mark_bill_paid` (cash: `staff_confirm_cash_payment`; online: `src/lib/payments.server.ts` after a Razorpay gateway read confirms the stored order and full amount). Why: browser responses and webhook payloads are not proof of payment; the database function locks and settles once.
+- Razorpay uses the linked connector from server-only helpers, with bill-token-checked server functions and a public webhook that rechecks known orders through Razorpay. Why: provider secrets stay in the connector and closed checkout windows can recover safely.
 - Staff screens read tables directly under RLS (`has_any_role`) and refresh with `useLiveTables`; customer screens listen on broadcast topics `order-<token>` / `bill-<token>` via `useBroadcast`. Why: anon cannot subscribe to protected tables.
 - Roles live in `user_roles` and are derived from `staff_members` by trigger (first account becomes owner). Why: staff get access by email without manual role edits.
 - Colours are tokens in `src/styles.css` (dark theme only; `paper`/`ink` are for printed QR stands). Why: one palette for every screen.

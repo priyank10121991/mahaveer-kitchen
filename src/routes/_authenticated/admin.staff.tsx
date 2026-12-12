@@ -14,7 +14,17 @@ import { attendanceOpenQuery, staffQuery, tablesQuery, useAction } from "@/lib/s
 import { useLiveTables } from "@/hooks/use-realtime";
 import { errorMessage, formatDateTime } from "@/lib/format";
 
-export const Route = createFileRoute("/_authenticated/admin/staff")({ component: StaffPage });
+export const Route = createFileRoute("/_authenticated/admin/staff")({
+  head: () => ({ meta: [
+    { title: "Staff Management | Mahaveer Kitchen" },
+    { name: "description", content: "Manage Mahaveer Kitchen staff, shifts and attendance." },
+    { property: "og:title", content: "Staff Management | Mahaveer Kitchen" },
+    { property: "og:description", content: "Manage Mahaveer Kitchen staff, shifts and attendance." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }),
+  component: StaffPage });
 
 type Staff = Tables<"staff_members">;
 const ROLES = [["manager", "Manager"], ["chef", "Chef"], ["kitchen_assistant", "Kitchen Assistant"], ["waiter", "Waiter"], ["cashier", "Cashier"]] as const;

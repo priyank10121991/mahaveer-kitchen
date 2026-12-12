@@ -13,6 +13,8 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Mahaveer Kitchen | Pure Veg. Pure Taste. Pure Happiness." },
       { property: "og:description", content: "Scan, order and pay from your table at Mahaveer Kitchen." },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: hero.url },
+      { name: "twitter:image", content: hero.url },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),

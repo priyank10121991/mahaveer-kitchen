@@ -15,7 +15,17 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { inventoryQuery, useAction } from "@/lib/staff-data";
 import { errorMessage, inr } from "@/lib/format";
 
-export const Route = createFileRoute("/_authenticated/admin/menu")({ component: MenuPage });
+export const Route = createFileRoute("/_authenticated/admin/menu")({
+  head: () => ({ meta: [
+    { title: "Menu & Categories | Mahaveer Kitchen" },
+    { name: "description", content: "Manage vegetarian dishes and menu categories at Mahaveer Kitchen." },
+    { property: "og:title", content: "Menu & Categories | Mahaveer Kitchen" },
+    { property: "og:description", content: "Manage vegetarian dishes and menu categories at Mahaveer Kitchen." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }),
+  component: MenuPage });
 
 type Item = Tables<"menu_items"> & {
   menu_item_variants: Tables<"menu_item_variants">[];

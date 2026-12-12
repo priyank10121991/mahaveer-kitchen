@@ -11,7 +11,17 @@ import { downloadFile } from "@/lib/staff-data";
 import { inr } from "@/lib/format";
 import { PAYMENT_METHOD_LABEL } from "@/lib/order-status";
 
-export const Route = createFileRoute("/_authenticated/admin/reports")({ component: ReportsPage });
+export const Route = createFileRoute("/_authenticated/admin/reports")({
+  head: () => ({ meta: [
+    { title: "Reports & Analytics | Mahaveer Kitchen" },
+    { name: "description", content: "Review sales and dish performance at Mahaveer Kitchen." },
+    { property: "og:title", content: "Reports & Analytics | Mahaveer Kitchen" },
+    { property: "og:description", content: "Review sales and dish performance at Mahaveer Kitchen." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }),
+  component: ReportsPage });
 
 type Preset = "today" | "week" | "month" | "year" | "custom";
 const DAY = 86_400_000;

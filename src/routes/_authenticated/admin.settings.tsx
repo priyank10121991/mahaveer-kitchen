@@ -14,7 +14,18 @@ import { restaurantQuery, settingsQuery, useAction } from "@/lib/staff-data";
 import { useStaffSession } from "@/hooks/use-auth";
 import { getPaymentGatewayStatus } from "@/lib/payments.functions";
 
-export const Route = createFileRoute("/_authenticated/admin/settings")({ component: SettingsPage });
+export const Route = createFileRoute("/_authenticated/admin/settings")({
+  head: () => ({ meta: [
+    { title: "Restaurant Settings | Mahaveer Kitchen" },
+    { name: "description", content: "Manage Mahaveer Kitchen restaurant details, payment options and ordering settings." },
+    { property: "og:title", content: "Restaurant Settings | Mahaveer Kitchen" },
+    { property: "og:description", content: "Manage Mahaveer Kitchen restaurant details, payment options and ordering settings." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }),
+  component: SettingsPage,
+});
 
 type R = Tables<"restaurants">;
 type S = Tables<"restaurant_settings">;
@@ -89,10 +100,11 @@ function SettingsPage() {
                 <p className="font-medium">{gateway.data?.keys ? "Razorpay is connected" : "Razorpay setup required"}</p>
                 <p className="mt-1 text-muted-foreground">
                   {gateway.data?.keys
-                    ? gateway.data.webhook ? "Payments are verified on the server and by Razorpay's webhook." : "Add the webhook secret (RAZORPAY_WEBHOOK_SECRET) so payments are also confirmed if a guest closes the page early."
-                    : "Online payment shows guests a clear “not set up yet” message until your Razorpay Key ID and Key Secret are added as project secrets (RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET). Ask Lovable to add them."}
+                    ? gateway.data.mode === "test" ? "Test mode — no real money is collected. Payments are checked with Razorpay before a receipt is issued." : "Live mode — real payments are collected and checked with Razorpay before a receipt is issued."
+                    : "Connect your Razorpay account in Lovable to enable online payments."}
                 </p>
-                <p className="mt-1 break-all text-xs text-muted-foreground">Webhook address for Razorpay: {window.location.origin}/api/public/razorpay-webhook</p>
+                <p className="mt-1 break-all text-xs text-muted-foreground">Webhook address: https://mahaveer-kitchen.lovable.app/api/public/razorpay-webhook</p>
+                <p className="mt-1 text-xs text-muted-foreground">In Razorpay: Accounts &amp; Settings → Webhooks → Add New Webhook. Select payment.captured, payment.authorized and order.paid. Leave Secret empty. Add it separately in test and live mode after publishing.</p>
               </div>
             </div>
             {sw("online_payment_enabled", "Offer online payment")}

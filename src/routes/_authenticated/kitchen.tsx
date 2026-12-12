@@ -15,7 +15,15 @@ import { isInKitchenQueue, type OrderStatus } from "@/lib/order-status";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/kitchen")({
-  head: () => ({ meta: [{ title: "Kitchen Display | Mahaveer Kitchen" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [
+    { title: "Kitchen Display | Mahaveer Kitchen" },
+    { name: "description", content: "Follow confirmed Mahaveer Kitchen orders through preparation and service." },
+    { property: "og:title", content: "Kitchen Display | Mahaveer Kitchen" },
+    { property: "og:description", content: "Follow confirmed Mahaveer Kitchen orders through preparation and service." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }),
   component: KitchenPage,
 });
 

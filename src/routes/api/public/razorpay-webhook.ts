@@ -1,22 +1,25 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { handleRazorpayWebhook, hmacHex, safeEqual } from "@/lib/payments.server";
+import { razorpayEventSchema } from "@/lib/payments.schemas";
 
 export const Route = createFileRoute("/api/public/razorpay-webhook")({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        const secret = process.env["RAZORPAY_WEBHOOK_SECRET"];
-        if (!secret) return new Response("Webhook not configured", { status: 503 });
         const body = await request.text();
-        const signature = request.headers.get("x-razorpay-signature") ?? "";
-        if (!safeEqual(await hmacHex(secret, body), signature)) return new Response("Invalid signature", { status: 401 });
+        if (body.length > 100_000) return new Response("Event too large", { status: 413 });
+        let event: unknown;
+        try { event = JSON.parse(body); } catch { return new Response("Invalid event", { status: 400 }); }
+        const parsed = razorpayEventSchema.safeParse(event);
+        if (!parsed.success) return new Response("Invalid event", { status: 400 });
         try {
-          await handleRazorpayWebhook(JSON.parse(body));
-        } catch (e) {
-          console.error("razorpay webhook failed", e);
-          return new Response("Error", { status: 500 });
+          // No payload is trusted: known orders are verified with Razorpay before any write.
+          const { handleRazorpayWebhook } = await import("@/lib/payments.server");
+          await handleRazorpayWebhook(parsed.data);
+          return new Response("ok");
+        } catch (error) {
+          console.error("Razorpay webhook verification failed", error);
+          return new Response("Payment verification unavailable", { status: 503 });
         }
-        return new Response("ok");
       },
     },
   },

@@ -13,7 +13,17 @@ import { useLiveTables } from "@/hooks/use-realtime";
 import { formatDateTime, inr, tableLabel } from "@/lib/format";
 import { PAYMENT_METHOD_LABEL, PAYMENT_STATUS_LABEL } from "@/lib/order-status";
 
-export const Route = createFileRoute("/_authenticated/admin/payments")({ component: PaymentsPage });
+export const Route = createFileRoute("/_authenticated/admin/payments")({
+  head: () => ({ meta: [
+    { title: "Payments & Bills | Mahaveer Kitchen" },
+    { name: "description", content: "Manage Mahaveer Kitchen bills and payment history." },
+    { property: "og:title", content: "Payments & Bills | Mahaveer Kitchen" },
+    { property: "og:description", content: "Manage Mahaveer Kitchen bills and payment history." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }),
+  component: PaymentsPage });
 
 type Bill = Tables<"bills">;
 const PAGE = 25;

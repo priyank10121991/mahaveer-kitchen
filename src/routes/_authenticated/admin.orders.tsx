@@ -8,7 +8,17 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { HISTORY_PAGE, liveOrdersQuery, orderHistoryQuery } from "@/lib/staff-data";
 
-export const Route = createFileRoute("/_authenticated/admin/orders")({ component: OrdersPage });
+export const Route = createFileRoute("/_authenticated/admin/orders")({
+  head: () => ({ meta: [
+    { title: "Live Orders | Mahaveer Kitchen" },
+    { name: "description", content: "Manage incoming orders and kitchen progress at Mahaveer Kitchen." },
+    { property: "og:title", content: "Live Orders | Mahaveer Kitchen" },
+    { property: "og:description", content: "Manage incoming orders and kitchen progress at Mahaveer Kitchen." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }),
+  component: OrdersPage });
 
 type Tab = "pending" | "kitchen" | "served" | "history";
 
