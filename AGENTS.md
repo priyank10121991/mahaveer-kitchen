@@ -40,3 +40,4 @@ use the editor.
 - Colours are tokens in `src/styles.css` (dark theme only; `paper`/`ink` are for printed QR stands). Why: one palette for every screen.
 - Shared UI primitives are in `src/components/app/bits.tsx`; staff data hooks in `src/lib/staff-data.ts`. Why: keeps route files thin.
 - Uploaded dish photos go to the private `menu-images` bucket and are stored as long-lived signed URLs. Why: the workspace blocks public buckets.
+- Authentication email return addresses use `authRedirects(window.location.origin)` with public sign-in and recovery paths; configure external origins in the auth allowlist rather than hardcoding a hosting domain. Why: otherwise the auth service falls back to its Site URL and sends users to the wrong deployment.

@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
+import { authRedirects } from "@/lib/auth-redirects";
 
 export const Route = createFileRoute("/auth")({
   ssr: false,
@@ -23,8 +24,8 @@ export const Route = createFileRoute("/auth")({
     ],
   }),
   beforeLoad: async () => {
-    const { data } = await supabase.auth.getSession();
-    if (data.session) throw redirect({ to: "/admin" });
+    const { data } = await supabase.auth.getUser();
+    if (data.user) throw redirect({ to: "/admin" });
   },
   component: AuthPage,
 });
@@ -52,13 +53,13 @@ function AuthPage() {
         const { data, error } = await supabase.auth.signUp({
           email: email.trim(),
           password,
-          options: { emailRedirectTo: window.location.origin, data: { full_name: name.trim() } },
+          options: { emailRedirectTo: authRedirects(window.location.origin).confirmation, data: { full_name: name.trim() } },
         });
         if (error) throw error;
         if (data.session) void navigate({ to: "/admin" });
         else setSent("We've sent a confirmation link to your email. Open it, then sign in here.");
       } else {
-        const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: `${window.location.origin}/reset-password` });
+        const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: authRedirects(window.location.origin).recovery });
         if (error) throw error;
         setSent("If that email has an account, a link to set a new password is on its way.");
       }
