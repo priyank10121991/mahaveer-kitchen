@@ -5,6 +5,11 @@
 - [x] Verify registration and password-reset requests using mocked email responses without modifying existing users.
 - [ ] Configure and verify the production return address (blocked: owner confirmed Railway but supplied only the existing Lovable URL; the actual Railway URL and owner-updated authentication Site URL / Redirect URLs are required).
 
+## Separate React + JavaScript copy (download)
+- [x] Public payments endpoint (`/api/public/payments`) for clients without a server.
+- [x] React + Vite + JSX copy on the same backend; install, build, dev, customer flow and sign-in guard verified. ZIP in Files.
+- [ ] Signed-in staff screens and a full Razorpay payment in the JavaScript copy are untested (need the owner's sign-in; payments need this app published).
+
 ## Waiting on the owner
 - Online payments: complete a Razorpay test payment, configure the webhook, then finish live-account verification before accepting real money.
 - Replace sample restaurant details (address, phone, GSTIN, Wi-Fi, Google review link) in Settings.
