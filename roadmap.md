@@ -1,5 +1,10 @@
 # Roadmap
 
+## Global light and dark appearance
+- [x] Add shared Light / Dark choices on every page and a coordinated light palette.
+- [x] Verify switching, page navigation, reload persistence, staff sign-in and mobile layout (27 tests pass).
+- [ ] Signed-in admin/kitchen/staff appearance needs owner verification; signed-out /admin shows a recoverable router rendering warning during its sign-in redirect.
+
 ## Railway authentication redirects
 - [x] Keep confirmation and password-reset links on the application’s current origin; add regression tests.
 - [x] Verify registration and password-reset requests using mocked email responses without modifying existing users.

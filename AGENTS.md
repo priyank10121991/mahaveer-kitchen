@@ -37,7 +37,7 @@ use the editor.
 - Razorpay uses the linked connector from server-only helpers, with bill-token-checked server functions and a public webhook that rechecks known orders through Razorpay. Why: provider secrets stay in the connector and closed checkout windows can recover safely.
 - Staff screens read tables directly under RLS (`has_any_role`) and refresh with `useLiveTables`; customer screens listen on broadcast topics `order-<token>` / `bill-<token>` via `useBroadcast`. Why: anon cannot subscribe to protected tables.
 - Roles live in `user_roles` and are derived from `staff_members` by trigger (first account becomes owner). Why: staff get access by email without manual role edits.
-- Colours are tokens in `src/styles.css` (dark theme only; `paper`/`ink` are for printed QR stands). Why: one palette for every screen.
+- Colours are tokens in `src/styles.css`, with dark defaults and a light override selected globally by `ThemeShell`; `paper`/`ink` stay fixed for printed QR stands. Why: every screen shares the selected appearance without changing printing.
 - Shared UI primitives are in `src/components/app/bits.tsx`; staff data hooks in `src/lib/staff-data.ts`. Why: keeps route files thin.
 - Uploaded dish photos go to the private `menu-images` bucket and are stored as long-lived signed URLs. Why: the workspace blocks public buckets.
 - Authentication email return addresses use `authRedirects(window.location.origin)` with public sign-in and recovery paths; configure external origins in the auth allowlist rather than hardcoding a hosting domain. Why: otherwise the auth service falls back to its Site URL and sends users to the wrong deployment.
