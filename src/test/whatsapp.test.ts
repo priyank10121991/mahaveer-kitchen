@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { approvedTemplateKind, buildTemplateMessage, extractStatuses, normalizePhone, shouldRetrySend } from "@/lib/whatsapp-rules";
+import { buildTemplateMessage, extractStatuses, normalizePhone, shouldRetrySend } from "@/lib/whatsapp-rules";
 
 const wrap = (value: object) => ({ entry: [{ changes: [{ value }] }] });
 
@@ -38,11 +38,5 @@ describe("WhatsApp customer messages", () => {
     const got = extractStatuses(wrap({ statuses: [{ id: "wamid.1", status: "failed", timestamp: "1766500000", errors: [{ code: 131026, title: "Message undeliverable" }] }, { status: "sent" }] }));
     expect(got).toEqual([{ id: "wamid.1", status: "failed", at: new Date(1766500000 * 1000).toISOString(), error: "131026: Message undeliverable" }]);
     expect(extractStatuses({ anything: "else" })).toEqual([]);
-  });
-
-  it("recognises Meta approving one of our two messages", () => {
-    expect(approvedTemplateKind(wrap({ event: "APPROVED", message_template_name: "mk_order_received" }))).toBe("order_received");
-    expect(approvedTemplateKind(wrap({ event: "REJECTED", message_template_name: "mk_order_received" }))).toBeNull();
-    expect(approvedTemplateKind(wrap({ event: "APPROVED", message_template_name: "other" }))).toBeNull();
   });
 });

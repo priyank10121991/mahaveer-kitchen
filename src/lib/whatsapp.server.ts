@@ -1,6 +1,6 @@
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import type { Json, Tables } from "@/integrations/supabase/types";
-import { TEMPLATES, approvedTemplateKind, buildTemplateMessage, extractStatuses, shouldRetrySend } from "./whatsapp-rules";
+import { TEMPLATES, buildTemplateMessage, extractStatuses, shouldRetrySend } from "./whatsapp-rules";
 
 const GATEWAY_URL = "https://connector-gateway.lovable.dev/whatsapp";
 type Message = Tables<"whatsapp_messages">;
@@ -115,15 +115,8 @@ export async function processEvent(row: InboxRow) {
         if (wait === undefined) return finishEvent(row.id, { attempts, processed_at: now(), processing_error: "No matching message from this app (for example a reply sent from the phone)." });
         return finishEvent(row.id, { attempts, next_attempt_at: new Date(Date.now() + wait * 60_000).toISOString(), processing_error: "Waiting for the sent message to be saved." });
       }
-    } else if (row.event === "whatsapp.template_status") {
-      const kind = approvedTemplateKind(row.payload);
-      if (kind && !row.processed_at) {
-        const patch = kind === "order_received" ? { whatsapp_order_updates: true } : { whatsapp_review_requests: true };
-        const { error } = await supabaseAdmin.from("restaurant_settings").update(patch).eq("id", 1);
-        if (error) throw new Error(error.message);
-      }
     }
-    // Everything else (customer replies, account notices, unknown shapes) is kept in the inbox as received.
+    // Everything else (Meta approvals, customer replies, account notices, unknown shapes) is kept in the inbox as received.
     await finishEvent(row.id, { processed_at: row.processed_at ?? now(), processing_error: null });
   } catch (e) {
     const attempts = row.attempts + 1;

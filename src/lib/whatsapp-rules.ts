@@ -75,12 +75,4 @@ export function extractStatuses(payload: unknown): StatusUpdate[] {
   return out;
 }
 
-/** Meta's approval decision for one of our two messages, if this delivery carries one. */
-export function approvedTemplateKind(payload: unknown): MessageKind | null {
-  const value = changeValue(payload);
-  if (!value || value["event"] !== "APPROVED") return null;
-  const name = value["message_template_name"];
-  return name === TEMPLATES.order_received ? "order_received" : name === TEMPLATES.review_request ? "review_request" : null;
-}
-
 export const maskPhone = (phone: string) => `+${phone.slice(0, 2)} ••••• ${phone.slice(-4)}`;
