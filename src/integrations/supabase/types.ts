@@ -487,6 +487,7 @@ export type Database = {
           confirmed_at: string | null
           created_at: string
           customer_name: string | null
+          customer_phone: string | null
           est_minutes: number
           id: string
           is_sample: boolean
@@ -514,6 +515,7 @@ export type Database = {
           confirmed_at?: string | null
           created_at?: string
           customer_name?: string | null
+          customer_phone?: string | null
           est_minutes?: number
           id?: string
           is_sample?: boolean
@@ -540,6 +542,7 @@ export type Database = {
           confirmed_at?: string | null
           created_at?: string
           customer_name?: string | null
+          customer_phone?: string | null
           est_minutes?: number
           id?: string
           is_sample?: boolean
@@ -712,6 +715,8 @@ export type Database = {
           stock_deduct_on: string
           tax_percent: number
           updated_at: string
+          whatsapp_order_updates: boolean
+          whatsapp_review_requests: boolean
           wifi_enabled: boolean
           wifi_password: string
           wifi_ssid: string
@@ -734,6 +739,8 @@ export type Database = {
           stock_deduct_on?: string
           tax_percent?: number
           updated_at?: string
+          whatsapp_order_updates?: boolean
+          whatsapp_review_requests?: boolean
           wifi_enabled?: boolean
           wifi_password?: string
           wifi_ssid?: string
@@ -755,6 +762,8 @@ export type Database = {
           stock_deduct_on?: string
           tax_percent?: number
           updated_at?: string
+          whatsapp_order_updates?: boolean
+          whatsapp_review_requests?: boolean
           wifi_enabled?: boolean
           wifi_password?: string
           wifi_ssid?: string
@@ -1019,6 +1028,119 @@ export type Database = {
           },
         ]
       }
+      whatsapp_messages: {
+        Row: {
+          attempts: number
+          bill_id: string | null
+          created_at: string
+          delivered_at: string | null
+          error: string | null
+          failed_at: string | null
+          id: string
+          kind: string
+          next_attempt_at: string
+          order_id: string | null
+          provider_message_id: string | null
+          read_at: string | null
+          sent_at: string | null
+          status: string
+          to_phone: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempts?: number
+          bill_id?: string | null
+          created_at?: string
+          delivered_at?: string | null
+          error?: string | null
+          failed_at?: string | null
+          id?: string
+          kind: string
+          next_attempt_at?: string
+          order_id?: string | null
+          provider_message_id?: string | null
+          read_at?: string | null
+          sent_at?: string | null
+          status?: string
+          to_phone: string
+          updated_at?: string
+        }
+        Update: {
+          attempts?: number
+          bill_id?: string | null
+          created_at?: string
+          delivered_at?: string | null
+          error?: string | null
+          failed_at?: string | null
+          id?: string
+          kind?: string
+          next_attempt_at?: string
+          order_id?: string | null
+          provider_message_id?: string | null
+          read_at?: string | null
+          sent_at?: string | null
+          status?: string
+          to_phone?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "whatsapp_messages_bill_id_fkey"
+            columns: ["bill_id"]
+            isOneToOne: false
+            referencedRelation: "bills"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "whatsapp_messages_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      whatsapp_webhook_events: {
+        Row: {
+          attempts: number
+          delivery_id: string
+          event: string
+          id: string
+          next_attempt_at: string
+          payload: NonNullable<Json>
+          processed_at: string | null
+          processing_error: string | null
+          received_at: string
+          status_message_ids: string[]
+        }
+        ComputedFields: never
+        Insert: {
+          attempts?: number
+          delivery_id: string
+          event: string
+          id?: string
+          next_attempt_at?: string
+          payload: NonNullable<Json>
+          processed_at?: string | null
+          processing_error?: string | null
+          received_at?: string
+          status_message_ids?: string[]
+        }
+        Update: {
+          attempts?: number
+          delivery_id?: string
+          event?: string
+          id?: string
+          next_attempt_at?: string
+          payload?: NonNullable<Json>
+          processed_at?: string | null
+          processing_error?: string | null
+          received_at?: string
+          status_message_ids?: string[]
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -1047,7 +1169,47 @@ export type Database = {
         Returns: undefined
       }
       _recalc_bill: { Args: { _bill_id: string }; Returns: undefined }
+      _whatsapp_apply_status: {
+        Args: {
+          _at: string
+          _error: string
+          _message_id: string
+          _status: string
+        }
+        Returns: boolean
+      }
+      _whatsapp_claim: {
+        Args: { _limit: number }
+        Returns: {
+          attempts: number
+          bill_id: string | null
+          created_at: string
+          delivered_at: string | null
+          error: string | null
+          failed_at: string | null
+          id: string
+          kind: string
+          next_attempt_at: string
+          order_id: string | null
+          provider_message_id: string | null
+          read_at: string | null
+          sent_at: string | null
+          status: string
+          to_phone: string
+          updated_at: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "whatsapp_messages"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
       actor_name: { Args: Record<PropertyKey, never>; Returns: string }
+      attach_order_phone: {
+        Args: { _order_token: string; _phone: string }
+        Returns: undefined
+      }
       call_waiter: {
         Args: { _note?: string; _token: string; _type: string }
         Returns: Json

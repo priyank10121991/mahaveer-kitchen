@@ -15,6 +15,11 @@
 - [x] React + Vite + JSX copy on the same backend; install, build, dev, customer flow and sign-in guard verified. ZIP in Files.
 - [ ] Signed-in staff screens and a full Razorpay payment in the JavaScript copy are untested (need the owner's sign-in; payments need this app published).
 
+## WhatsApp messages to guests
+- [x] Optional mobile number at checkout, order-confirmation and feedback-link messages, delivery tracking, settings panel.
+- [ ] Switch the two messages on (waiting on Meta approving `mk_order_received` and `mk_feedback_request`), then send one real test message.
+- [ ] Owner: publish, and confirm Connectors → WhatsApp → Incoming messages points at this project so delivery updates arrive.
+
 ## Waiting on the owner
 - Online payments: complete a Razorpay test payment, configure the webhook, then finish live-account verification before accepting real money.
 - Replace sample restaurant details (address, phone, GSTIN, Wi-Fi, Google review link) in Settings.

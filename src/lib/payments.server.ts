@@ -47,6 +47,13 @@ async function markPaid(billId: string, orderId: string, paymentId: string) {
     _provider_payment_id: paymentId, _actor: "Online payment",
   });
   if (error) throw new Error("Payment received, but we couldn't update the bill. Please show this screen to our staff.");
+  // The paid bill queues the guest's feedback message; a WhatsApp problem must not affect the payment.
+  try {
+    const { dispatchWhatsApp } = await import("./whatsapp.server");
+    await dispatchWhatsApp(3);
+  } catch (e) {
+    console.error("WhatsApp feedback message could not be sent", e);
+  }
 }
 
 // The event/Checkout response is only a hint. Razorpay's stored order is the proof.

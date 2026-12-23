@@ -12,6 +12,7 @@ export type TableContext = {
   service_charge_percent: number;
   cash_enabled: boolean;
   online_payment_enabled: boolean;
+  whatsapp_updates?: boolean;
   wifi: { ssid: string; password: string } | null;
   active_orders: { token: string; order_number: number; status: OrderStatus; total: number; created_at: string }[];
   open_bill_token: string | null;
@@ -109,6 +110,10 @@ export async function placeOrder(token: string, lines: CartLine[], paymentPrefer
   return unwrap<{ order_token: string; order_number: number }>(
     await supabase.rpc("place_order", { _token: token, _items: items, _payment_preference: paymentPreference, _notes: notes }),
   );
+}
+
+export async function attachOrderPhone(orderToken: string, phone: string) {
+  unwrap<null>(await supabase.rpc("attach_order_phone", { _order_token: orderToken, _phone: phone }));
 }
 
 export const getOrder = async (token: string) => unwrap<CustomerOrder | null>(await supabase.rpc("get_order", { _token: token }));

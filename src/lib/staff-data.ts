@@ -1,3 +1,5 @@
+import { useServerFn } from "@tanstack/react-start";
+import { sendPendingWhatsApp } from "@/lib/whatsapp.functions";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -130,7 +132,13 @@ export function useOrderStatus() {
 }
 
 export function useConfirmCash() {
-  return useAction((billId: string) => supabase.rpc("staff_confirm_cash_payment", { _bill_id: billId }), {
+  const sendWhatsApp = useServerFn(sendPendingWhatsApp);
+  return useAction(async (billId: string) => {
+    const res = await supabase.rpc("staff_confirm_cash_payment", { _bill_id: billId });
+    // The paid bill queues the guest's feedback message; send it now.
+    if (!res.error) void sendWhatsApp().catch(() => undefined);
+    return res;
+  }, {
     success: "Payment confirmed. Receipt is ready.",
     invalidate: [["bills"], ["orders"], ["tables"], ["waiter-requests"]],
   });
