@@ -15,6 +15,7 @@ describe("WhatsApp customer messages", () => {
 
   it("order placed: sends the order number, table, total and tracking link", () => {
     const m = buildTemplateMessage({ kind: "order_received", to: "919876543210", orderNumber: 1301, tableNumber: 1, total: 52.5, token: "abc" });
+    expect(m.to).toBe("+919876543210");
     expect(m.template.name).toBe("mk_order_received");
     expect(m.template.components[0]?.parameters.map((p) => p.text)).toEqual(["1301", "01", "52.50"]);
     expect(m.template.components[1]?.parameters[0]?.text).toBe("abc");
@@ -22,6 +23,7 @@ describe("WhatsApp customer messages", () => {
 
   it("after the bill is paid: sends the feedback link for that bill", () => {
     const m = buildTemplateMessage({ kind: "review_request", to: "919876543210", billNumber: 1042, token: "billtoken" });
+    expect(m.to).toBe("+919876543210");
     expect(m.template.name).toBe("mk_feedback_request");
     expect(m.template.components[0]?.parameters.map((p) => p.text)).toEqual(["1042"]);
     expect(m.template.components[1]?.parameters[0]?.text).toBe("billtoken");

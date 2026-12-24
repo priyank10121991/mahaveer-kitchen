@@ -26,7 +26,8 @@ export function buildTemplateMessage(m: TemplateInput) {
       : [String(m.billNumber)];
   return {
     messaging_product: "whatsapp",
-    to: m.to,
+    // WhatsApp's API wants the number in +country-code form; the database keeps it as plain digits.
+    to: m.to.startsWith("+") ? m.to : `+${m.to}`,
     type: "template",
     template: {
       name: TEMPLATES[m.kind],
