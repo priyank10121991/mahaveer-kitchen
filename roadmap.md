@@ -17,8 +17,11 @@
 
 ## WhatsApp messages to guests
 - [x] Optional mobile number at checkout, order-confirmation and feedback-link messages, delivery tracking, settings panel.
-- [ ] Switch the two messages on (waiting on Meta approving `mk_order_received` and `mk_feedback_request`), then send one real test message.
-- [ ] Owner: publish, and confirm Connectors → WhatsApp → Incoming messages points at this project so delivery updates arrive.
+- [x] Both templates approved by Meta and both switches on; the live site carries the checkout number field.
+- [x] End-to-end wiring verified with a real test order: queue → send attempt → result stored. Number now sent in +country-code form.
+- [ ] Meta must approve the business display name before any message can be sent (#131037).
+- [ ] Owner: connect the restaurant's real WhatsApp Business number (currently +1 555-916-6708, a test number), then send one real test message.
+- [ ] Owner: confirm Connectors → WhatsApp → Incoming messages points at this project so delivery updates arrive.
 
 ## Waiting on the owner
 - Online payments: complete a Razorpay test payment, configure the webhook, then finish live-account verification before accepting real money.
