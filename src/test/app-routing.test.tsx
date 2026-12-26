@@ -14,4 +14,13 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("offers the portfolio demo publicly without the staff sign-in gate", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/demo");
+
+    expect(matches.at(-1)?.routeId).toBe("/demo");
+    expect(matches.some((match) => match.routeId === "/_authenticated")).toBe(false);
+  });
 });
